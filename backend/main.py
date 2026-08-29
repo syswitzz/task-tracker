@@ -1,11 +1,11 @@
 from typing import Annotated
 from contextlib import asynccontextmanager
 
-from router import tasks
+from router import tasks, users
 from fastapi import FastAPI
-from database import Base, engine
+from fastapi.middleware.cors import CORSMiddleware
 
-from router import users
+from database import Base, engine
 
 
 # Lifespan is a modern way in fastapi to handle startup and shutdown events. replaces older decoreator on_startup, on_shutdown
@@ -23,8 +23,17 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.include_router(users.router, prefix="/users", tags=["users"])   # tags organize the /docs page
 app.include_router(tasks.router, prefix="/tasks", tags=["tasks"])
+
 
 
 @app.get("/")

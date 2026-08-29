@@ -17,7 +17,7 @@ from fastapi.security import OAuth2PasswordBearer
 # uv add "pwdlib[argon2]" pydantic-settings pyjwt
 
 # Why hashing and not encryption?
-# Encryption is reversible, Hashing is not. even if db is stolen password can be recovered from hashes
+# Encryption is reversible, Hashing is not. even if db is stolen password cant be recovered from hashes
 # argon2 generates random salt for same password. each is unique. 
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/users/token")  # token url has to match login endpoint path
