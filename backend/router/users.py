@@ -4,14 +4,14 @@ from datetime import timedelta, UTC
 from fastapi import APIRouter, APIRouter, status, HTTPException, Depends
 from fastapi.security import OAuth2PasswordRequestForm
 
-from schemas import UserCreate, UserResponse, UserUpdate, Token
-import models as models
-from config import settings
-from auth import hash_password, verify_password, create_access_token, CurrentUser
+from backend.schemas import UserCreate, UserResponse, UserUpdate, Token
+import backend.models as models
+from backend.config import settings
+from backend.auth import hash_password, verify_password, create_access_token, CurrentUser
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from database import get_db
+from backend.database import get_db
 
 
 router = APIRouter()
@@ -154,5 +154,4 @@ async def delete_user(
     
     await db.delete(user)
     await db.commit()
-
 

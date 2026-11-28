@@ -92,7 +92,7 @@ python -c "import secrets; print(secrets.token_hex(32))"
 ### Run Development Server
 
 ```bash
-uv run uvicorn main:app --reload
+uv run uvicorn backend.main:app --reload
 ```
 
 Server will start at:

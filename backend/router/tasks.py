@@ -2,13 +2,13 @@ from typing import Annotated
 
 from fastapi import APIRouter, status, HTTPException, Depends
 
-from schemas import TaskCreate, TaskResponse, TaskUpdate
-import models as models
-from auth import CurrentUser
+from backend.schemas import TaskCreate, TaskResponse, TaskUpdate
+import backend.models as models
+from backend.auth import CurrentUser
 
 from sqlalchemy import select, asc, desc    # asc, desc used for sorting
 from sqlalchemy.ext.asyncio import AsyncSession
-from database import get_db
+from backend.database import get_db
 
 
 router = APIRouter()
@@ -215,5 +215,4 @@ async def mark_task_incomplete(
     await db.refresh(task)
 
     return task
-
 

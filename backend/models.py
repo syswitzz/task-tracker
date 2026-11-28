@@ -2,7 +2,7 @@ from datetime import datetime, UTC
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import Integer, String, Boolean, DateTime, ForeignKey
 
-from database import Base
+from backend.database import Base
 
 
 class Task(Base):

@@ -3,9 +3,9 @@ from typing import Annotated
 from pwdlib import PasswordHash
 from datetime import timedelta, datetime, UTC
 
-import models as models
-from config import settings
-from database import get_db
+import backend.models as models
+from backend.config import settings
+from backend.database import get_db
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession

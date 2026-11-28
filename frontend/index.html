@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>TODO APP</title>
+   <link rel="stylesheet" href="css/style.css">
+   
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+   
+   <style>
+      * {
+         margin: 0;
+         padding: 0;
+         box-sizing: border-box;
+      }
+      :root {
+         --text-primary: #172033;
+         --text-secondary: #667085;
+         --border: #e5e7eb;
+         --surface: #ffffff;
+         --background: #f8fafc;
+         --primary: #111827;
+      }
+      body {
+         font-family: 'Inter', sans-serif;
+         color: var(--text-primary);
+         background:
+            radial-gradient(ellipse at 5% 25%, #f7e9ff 0%, transparent 35%),
+            radial-gradient(ellipse at 95% 25%, #e2faff 0%, transparent 35%),
+            radial-gradient(ellipse at 45% 100%, #edffdb 0%, transparent 35%),
+            #f8fafc;
+         min-height: 100vh;
+      }
+      button {
+         font-family: inherit;
+         cursor: pointer;
+         border: none;
+      }
+      .app {
+         width: 100%;
+         min-height: 100vh;
+         padding: 0 24px 28px;
+      }
+
+      .topbar {
+         width: 100%;
+         min-height: 84px;
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         padding: 0px 24px;
+         background-color: rgba(255, 255, 255);
+         gap: 20px;
+         border-bottom: 1px solid rgba(226, 224, 224);
+         position: sticky;
+         top: 0;
+         z-index: 1000;
+         width: 100%;
+      }
+
+      .brand {
+         display: flex;
+         align-items: center;
+         gap: 12px;
+         flex-shrink: 0;
+      }
+      .menu-btn {
+         width: 44px;
+         height: 44px;
+         border-radius: 13px;
+         background: #111827;
+         color: white;
+         font-size: 25px;
+         display: grid;
+         place-items: center;
+      }
+      .brand h1 {
+         font-size: 23px;
+         font-weight: 800;
+         letter-spacing: -0.7px;
+      }
+      .brand p {
+         font-size: 13px;
+         color: var(--text-secondary);
+         margin-top: 3px;
+      }
+
+      .header-actions {
+         display: flex;
+         align-items: center;
+         gap: 9px;
+      }
+      .search-box {
+         display: flex;
+         align-items: center;
+         gap: 9px;
+         height: 41px;
+         width: 225px;
+         padding: 0px 13px;
+         background: white;
+         border: 1px solid var(--border);
+         border-radius: 13px;
+         box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+         color: #98a2b3;
+      }
+      .search-box span {
+         font-size: 22px;
+      }
+      .search-box input {
+         outline: none;
+         border: none;
+         width: 100%;
+         background: transparent;
+         font-family: inherit;
+         font-size: 13px;
+      }
+      .search-box input::placeholder {
+         color: #98a2b3;
+      }
+
+      .btn {
+         height: 41px;
+         padding: 0 16px;
+         border-radius: 13px;
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         gap: 8px;
+         font-size: 13px;
+         font-weight: 700;
+         white-space: nowrap;
+      }
+      .btn span {
+         font-size: 17px;
+      }
+      .btn-primary {
+         background: #111827;
+         color: white;
+      }
+      .btn-light {
+         background: white;
+         color: #344054;
+         border: 1px solid var(--border);
+      }
+
+      .toolbar {
+         margin: 24px 0;
+         min-height: 76px;
+         padding: 13px 16px;
+         background-color: rgba(255, 255, 255, 0.78);
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         border-radius: 18px;
+         border: 1px solid #e5e1ed;
+         gap: 15px;
+      }
+      .toolbar-filters,
+      .toolbar-actions {
+         display: flex;
+         align-items: center;
+         gap: 8px;
+      }
+
+      .filter-pill {
+         border: 1px solid var(--border);
+         height: 35px;
+         padding: 0px 12px;
+         border-radius: 12px;
+         background: white;
+         color: var(--text-secondary);
+         font-size: 13px;
+         display: flex;
+         gap: 6px;
+         align-items: center;
+      }
+      .filter-pill.active {
+         background: #111827;
+         border-color: #111827;
+         color: white;
+      }
+      .filter-pill strong {
+         color: #344054;
+      }
+      .status-dot {
+         width: 8px;
+         height: 8px;
+         border-radius: 50%;
+         background: rgb(90, 238, 90);
+      }
+      .icon-btn {
+         width: 40px;
+         height: 38px;
+         border: solid 1px var(--border);
+         background: white;
+         border-radius: 12px;
+         font-size: 20px;
+         color: #475467;
+      }
+      .btn-quick {
+         background: linear-gradient(110deg, #c026d3, #7c3aed);
+         color: white;
+      }
+
+      /* TODO Section */
+      .board {
+         display: grid;
+         grid-template-columns: repeat(3, minmax(0, 1fr));
+         gap: 18px;
+         align-items: stretch;
+      }
+      .column {
+         min-width: 0;
+         min-height: 790px;
+         padding: 0 16px 16px;
+         background: rgba(255, 255, 255, 0.75);
+         border: 1px solid var(--border);
+         border-radius: 18px;
+         box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
+      }
+      .column-header {
+         min-height: 73px;
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         border-bottom: 1px solid var(--border);
+         padding: 0 16px;
+         margin: 0 -16px 15px;
+      }
+      .column-heading {
+         display: flex;
+         align-items: center;
+         gap: 11px;
+      }
+      .column-icon {
+         width: 42px;
+         height: 42px;
+         border-radius: 12px;
+         display: grid;
+         place-items: center;
+         font-size: 23px;
+      }
+      .todo-icon {
+         background: #fff3c4;
+         color: #997000;
+         border: 1px solid #fce7a2;
+      }
+      .progress-icon {
+         background: #e0f2fe;
+         color: #0369a1;
+         border: 1px solid #bae6fd;
+      }
+
+      .done-icon {
+         background: #d1fae5;
+         color: #047857;
+         border: 1px solid #a7f3d0;
+      }
+      .column-heading h2 {
+         font-size: 16px;
+         font-weight: 750;
+      }
+
+      .column-heading p {
+         color: var(--text-secondary);
+         font-size: 12px;
+         margin-top: 3px;
+      }
+
+      .column-action {
+         display: flex;
+         align-items: center;
+         gap: 9px;
+      }
+      .task-count {
+         min-width: 27px;
+         height: 25px;
+         padding: 0 8px;
+         display: grid;
+         place-items: center;
+         border-radius: 20px;
+         background: #111827;
+         color: white;
+         font-size: 12px;
+         font-weight: 700;
+      }
+      .task-list {
+         display: flex;
+         flex-direction: column;
+         gap: 11px;
+      }
+      .task-card {
+         padding: 15px 16px;
+         background: white;
+         border: 1px solid var(--border);
+         border-radius: 17px;
+         box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+      }
+      .task-title {
+         display: flex;
+         justify-content: space-between;
+         align-items: flex-start;
+         gap: 8px;
+      }
+      .task-title h3 {
+         font-size: 15px;
+         font-weight: 700;
+         padding-top: 1px;
+         line-height: 1.5;
+      }
+      .description {
+         color: #525e70;
+         font-size: 14px;
+         margin-top: 8px;
+         line-height: 1.5;
+      }
+      
+      /* Priority Badges */
+      .priority {
+         padding: 5px 10px;
+         border-radius: 20px;
+         font-size: 11.5px;
+         font-weight: 700;
+         flex-shrink: 0;
+      }
+      .high {
+         background: #ffe4e6;
+         color: #be123c;
+         border: 1px solid #fecdd3;
+      }
+      .medium {
+         background: #e0f2fe;
+         color: #0369a1;
+         border: 1px solid #bae6fd;
+      }
+      .low {
+         background: #d1fae5;
+         color: #047857;
+         border: 1px solid #a7f3d0;
+      }
+      .now {
+         background: #ecfccb;
+         color: #4d7c0f;
+         border: 1px solid #d9f99d;
+      }
+      .done-badge {
+         background: #d1fae5;
+         color: #047857;
+         border: 1px solid #a7f3d0;
+      }
+
+      /* Tags */
+      .tags {
+         display: flex;
+         flex-wrap: wrap;
+         gap: 7px;
+         margin-top: 10px;
+      }
+      .tags span {
+         font-size: 11.5px;
+         background: #f1f3f6;
+         color: #475467;
+         padding: 5px 10px;
+         border-radius: 20px;
+      }
+
+      /* Task Metadata */
+      .task-meta {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         font-size: 11.5px;
+         color: #667085;
+         margin-top: 16px;
+      }
+      .due {
+         display: flex;
+         align-items: center;
+         gap: 6px;
+      }
+      .due i {
+         width: 6px;
+         height: 6px;
+         border-radius: 50%;
+         background: #eab308;
+      }
+      .due.week i {
+         background: #818cf8;
+      }
+
+      .due.tonight i {
+         background: #d946ef;
+      }
+      .archive-btn {
+         font-weight: 700px;
+         font-size: 16px;
+
+      }
+
+      /* Completed Tasks */
+      .archive-btn {
+         width: 100%;
+         height: 55px;
+         background: rgba(255, 255, 255, 0.65);
+         border: 1px dashed #d1d5db;
+         border-radius: 16px;
+         color: #344054;
+         font-size: 13px;
+         font-weight: 700;
+         margin-top: 0;
+      } 
+   </style>
+
+</head>
+<body>
+   
+   <!-- Header -->
+   <header class="topbar">
+      <div class="brand">
+         <button class="menu-btn">☷</button>
+         <div>
+            <h1>Todo Board</h1>
+            <p>Plan tasks, track progress, and finish strong.</p>
+         </div>
+      </div>
+
+      <div class="header-actions">
+         <div class="search-box">
+            <span>⌕</span>
+            <input type="text" placeholder="Search tasks...">
+         </div>
+
+         <button class="btn btn-primary">
+            <span>＋</span> Add task
+         </button>
+
+         <button class="btn">
+            <span>▦</span> Today
+         </button>
+      </div>
+   </header>
+
+   <div class="app">
+      <!-- Toolbar -->
+      <section class="toolbar">
+         <div class="toolbar-filters">
+            <button class="filter-pill active">
+               <span class="status-dot"></span>
+               Status: Active
+            </button>
+            <button class="filter-pill">
+               WIP limit: <strong>2</strong>
+            </button>
+            <button class="filter-pill">
+               Owner: <strong>You</strong>
+            </button>
+         </div>
+
+         <div class="toolbar-actions">
+            <button class="icon-btn">☷</button>
+            <button class="btn btn-quick">＋ Quick add</button>
+         </div>
+      </section>
+
+      <!-- Todo Board -->
+      <main class="board">
+
+         <!-- TO DO -->
+         <section class="column">
+            <div class="column-header">
+               <div class="column-heading">
+                  <div class="column-icon todo-icon">☷</div>
+                  <div>
+                     <h2>To Do</h2>
+                     <p>Next up</p>
+                  </div>
+               </div>
+               <div class="column-action">
+                  <span class="task-count">4</span>
+                  <button class="icon-btn">···</button>
+               </div>
+            </div>
+
+            <div class="task-list">
+               <article class="task-card">
+                  <div class="task-title">
+                     <h3>Buy groceries</h3>
+                     <span class="priority high">High</span>
+                  </div>
+                  <p class="description">
+                     Milk, eggs, bread, and fruits for the week.
+                  </p>
+                  <div class="tags">
+                     <span>Errands</span>
+                     <span>Home</span>
+                  </div>
+                  <div class="task-meta">
+                     <span class="due"><i></i> Due: Today</span>
+                     <span>Est: 45m</span>
+                  </div>
+               </article>
+            </div>
+         </section>
+
+         <!-- In Progress -->
+         <section class="column">
+            <div class="column-header">
+               <div class="column-heading">
+                  <div class="column-icon progress-icon">☼</div>
+                  <div>
+                     <h2>In Progress</h2>
+                     <p>Keep WIP small</p>
+                  </div>
+               </div>
+               <div class="column-action">
+                  <span class="task-count">2</span>
+                  <button class="icon-btn">···</button>
+               </div>
+            </div>
+
+            <div class="task-list">
+               <article class="task-card">
+                  <div class="task-title">
+                     <h3>Prepare dinner plan</h3>
+                     <span class="priority medium">Med</span>
+                  </div>
+
+                  <p class="description">
+                     Pick 3 easy meals and list ingredients.
+                  </p>
+
+                  <div class="tags">
+                     <span>Planning</span>
+                     <span>Food</span>
+                  </div>
+
+                  <div class="task-meta">
+                     <span class="due tonight"><i></i> Due: Tonight</span>
+                     <span>Est: 15m</span>
+                  </div>
+               </article>
+            </div>
+
+            
+
+         </section>
+
+         <!-- DONE -->
+         <section class="column">
+            <div class="column-header">
+               <div class="column-heading">
+                  <div class="column-icon done-icon">✓</div>
+                  <div>
+                     <h2>Done</h2>
+                     <p>Shipped & closed</p>
+                  </div>
+               </div>
+               <div class="column-action">
+                  <span class="task-count">3</span>
+                  <button class="icon-btn">···</button>
+               </div>
+            </div>
+
+            <div class="task-list">
+               <article class="task-card">
+                  <div class="task-title">
+                     <h3>Take out trash</h3>
+                     <span class="priority done-badge">Done</span>
+                  </div>
+
+                  <p class="description">
+                     Bags out, bin rinsed.
+                  </p>
+
+                  <div class="task-meta">
+                     <span>Completed</span>
+                     <span>Est: 10m</span>
+                  </div>
+               </article>
+
+               <article class="task-card">
+                  <div class="task-title">
+                     <h3>Take out trash</h3>
+                     <span class="priority done-badge">Done</span>
+                  </div>
+
+                  <p class="description">
+                     Bags out, bin rinsed.
+                  </p>
+
+                  <div class="task-meta">
+                     <span>Completed</span>
+                     <span>Est: 10m</span>
+                  </div>
+               </article>
+               <button class="archive-btn">
+                  Archive completed tasks
+               </button>
+            </div>
+
+            
+         </section>
+      </main>
+   </div>
+
+   
+</body>
+</html>
